@@ -69,8 +69,6 @@ dialog button:hover{background:#ececec}
 .months small{font-size:14px;color:var(--soft);padding-top:4px;font-weight:500}
 .key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;color:var(--soft)}
 .key i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:7px;vertical-align:-1px}
-.ends{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.ends p:last-child{text-align:right}.ends span{color:var(--soft);display:block}
 /* bars */
 .big{display:grid;gap:18px;padding:clamp(18px,2.6vw,34px)}
 .row{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:16px;align-items:center}
@@ -131,7 +129,7 @@ dialog[open]{animation:pop .3s ease-out}@keyframes pop{from{transform:scale(.92)
 .go @keyframes up{from{transform:scaleY(0)}}
 @media(max-width:820px){header img{height:28px}.yr,.ex{grid-template-columns:minmax(0,1fr)}.yr .months{height:30vh}.rs{height:auto;grid-template-rows:auto 150px 110px}.months em{font-size:13px}
  .big,.months,.panel,.rs{border-radius:24px}}
-@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) auto}.track,.cap{grid-column:1/-1}.track{grid-row:2}.months em{font-size:0}.months small{font-size:12px}.ends{font-size:14px}.cmp .list button{grid-template-columns:minmax(0,1fr);padding:8px 14px}.kpis{gap:10px 28px}.toggle button{padding:0 13px}}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) auto}.track,.cap{grid-column:1/-1}.track{grid-row:2}.months em{font-size:0}.months small{font-size:12px}.cmp .list button{grid-template-columns:minmax(0,1fr);padding:8px 14px}.kpis{gap:10px 28px}.toggle button{padding:0 13px}}
 @media(min-width:821px) and (max-height:760px){header{padding-block:8px}header img{height:32px}section{padding-block:4px 10px}.in,.in:has(.ex){gap:10px}h2{font-size:32px}.lead{font-size:16px;margin-top:2px}
  .cover{gap:8px}.cover h1{font-size:40px}.cover .tag{font-size:15px;margin-bottom:4px;padding:6px 14px 4px}.cover h2{font-size:24px}.cover .lead{font-size:15px;margin-top:0}.cover .big{gap:8px;padding:12px 24px}.cover .track{height:30px}.cover .row .n{font-size:32px}.cover .row>b{font-size:28px} .big{gap:10px;padding:16px 24px}.track{height:38px}.cap{margin-top:-6px;font-size:15px}
  .kpis b{font-size:36px}.months{height:clamp(170px,32vh,250px);padding:10px 16px}
@@ -177,7 +175,6 @@ dialog[open]{animation:pop .3s ease-out}@keyframes pop{from{transform:scale(.92)
  <div class="kpis"><div><b id="kt">7,121</b><span>classes by the end of <span id="km">December</span></span></div><div><b id="kr">1,437</b><span>of them record shoots</span></div></div>
  <div class="yr"><div class="months" id="months"></div>
  <aside class="rs"><h3>Record shoots tripled in 2026</h3><div class="pair" id="pair"></div><img src="studio-2026.jpg" alt="Two people talking across a table in the recording studio, with cameras and lights around them"></aside></div>
- <div class="ends"><p><b>First class: Thursday, January 1</b></p><p><b>Last class: Thursday, December 31</b></p></div>
 </div></section>
 
 <section id="junior" aria-label="Junior segment"><div class="in"><div><h2>Junior: OB Paid grew to 1,830 classes</h2><p class="lead">Click a segment to see its 2026 classes by month.</p></div><div class="ex" data-k="0,1,10"></div><p style="color:var(--soft);font-size:15px">Last year’s report gave no OB figure for 2024. The 1,518 is the 2024 total of 4,569 minus every other segment, so paid and promotional can’t be shown separately.</p></div></section>
