@@ -42,8 +42,6 @@ section{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y
 .in>div:first-child .lead{margin-inline:auto}
 /* dark glass card */
 .big,.months,.panel{background:var(--card);border:1px solid rgba(255,255,255,.1);border-radius:32px;box-shadow:inset 0 0 40px rgba(255,255,255,.07);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-dialog button{background:#fff;border-color:#fff;color:#111;font-weight:700;box-shadow:none}
-dialog button:hover{background:#ececec}
 /* cover */
 .cover{justify-items:center;text-align:center;max-width:980px}
 .cover h1{font-size:clamp(42px,6.6vw,88px);line-height:1.05}
@@ -83,15 +81,6 @@ dialog button:hover{background:#ececec}
 .toggle button:hover{background:var(--glass)}
 .toggle [aria-pressed=true],.toggle [aria-pressed=true]:hover{background:#fff;color:#111;font-weight:700}
 .row.wait{visibility:hidden}.row .q{color:var(--soft)}#tnote{min-height:1.5em}#tt.wait{visibility:hidden}
-/* guess */
-dialog{border:1px solid rgba(255,255,255,.18);border-radius:36px;background:radial-gradient(90% 70% at 50% 115%,#c23200 0,#5a0c00 45%,transparent),#0d0707;color:var(--ink);padding:clamp(24px,4vw,44px);width:min(620px,calc(100vw - 32px));box-shadow:inset 0 0 40px rgba(255,255,255,.08),0 30px 90px #000}
-dialog::backdrop{background:rgba(0,0,0,.76);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-dialog form{display:grid;gap:12px}dialog h2{font-size:clamp(26px,3.4vw,38px);line-height:1.2;margin-bottom:10px}dialog h2 span{display:block;color:var(--old)}
-.hint{display:flex;flex-wrap:wrap;gap:4px 28px;font:700 clamp(20px,2.4vw,25px)/1.3 var(--font);margin-bottom:8px}.hint b{font-size:.8em;margin-right:6px}
-dialog input{width:100%;background:rgba(0,0,0,.6);border:1px solid #9a9a9a;border-radius:20px;padding:10px 20px 4px;font:800 clamp(30px,5vw,46px)/1.2 var(--font)}
-dialog button{font-size:19px;min-height:54px}
-#gerr{min-height:1.5em;color:#ffd58a}
-dialog[open]{animation:pop .3s ease-out}@keyframes pop{from{transform:scale(.92);opacity:0}}
 /* record shoots, beside the months */
 .yr{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:clamp(12px,1.6vw,22px)}
 .yr .months,.rs{height:clamp(230px,46vh,430px)}
@@ -188,13 +177,6 @@ dialog[open]{animation:pop .3s ease-out}@keyframes pop{from{transform:scale(.92)
 </main>
 <svg class="fw a" viewBox="0 0 200 200" aria-hidden="true"><path pathLength="1" d="M113 99Q147 91 165 110" class="c"/><path pathLength="1" d="M113 104Q146 107 164 132"/><path pathLength="1" d="M113 108Q147 121 165 152"/><path pathLength="1" d="M109 115Q133 148 146 189" class="c"/><path pathLength="1" d="M104 113Q113 141 118 180"/><path pathLength="1" d="M100 114Q100 144 99 184"/><path pathLength="1" d="M97 113Q88 139 84 177" class="c"/><path pathLength="1" d="M90 116Q64 150 49 192"/><path pathLength="1" d="M85 110Q46 127 24 161"/><path pathLength="1" d="M87 103Q52 105 34 130" class="c"/><path pathLength="1" d="M83 101Q40 95 17 116"/><path pathLength="1" d="M83 94Q39 70 15 81"/><path pathLength="1" d="M90 92Q64 63 51 71" class="c"/><path pathLength="1" d="M90 86Q65 43 52 43"/><path pathLength="1" d="M96 87Q85 46 79 48"/><path pathLength="1" d="M100 87Q100 46 100 48" class="c"/><path pathLength="1" d="M107 83Q126 32 136 29"/><path pathLength="1" d="M109 88Q131 51 143 55"/><path pathLength="1" d="M114 92Q150 63 170 71" class="c"/><path pathLength="1" d="M118 96Q164 78 188 92"/></svg><svg class="fw b" viewBox="0 0 200 200" aria-hidden="true"><path pathLength="1" d="M115 100Q154 93 175 112" class="c"/><path pathLength="1" d="M118 105Q163 111 188 138"/><path pathLength="1" d="M113 109Q147 125 165 158"/><path pathLength="1" d="M106 112Q120 135 128 171" class="c"/><path pathLength="1" d="M103 116Q110 152 114 195"/><path pathLength="1" d="M99 115Q96 147 94 188"/><path pathLength="1" d="M92 113Q70 140 59 178" class="c"/><path pathLength="1" d="M89 108Q61 122 47 154"/><path pathLength="1" d="M88 105Q56 112 39 139"/><path pathLength="1" d="M81 100Q33 93 7 113" class="c"/><path pathLength="1" d="M84 94Q41 70 18 81"/><path pathLength="1" d="M86 89Q51 54 32 58"/><path pathLength="1" d="M92 88Q71 50 59 54" class="c"/><path pathLength="1" d="M98 83Q91 31 88 27"/><path pathLength="1" d="M102 87Q107 47 110 49"/><path pathLength="1" d="M106 88Q123 49 132 52" class="c"/><path pathLength="1" d="M113 88Q148 49 166 53"/><path pathLength="1" d="M117 93Q161 67 185 76"/></svg>
 </div>
-<dialog id="ask" aria-labelledby="askh"><form id="gf" novalidate>
- <h2 id="askh"><span>Guess what?</span>How many classes were conducted in 2026?</h2>
- <p class="hint"><span><b style="color:var(--older)">2024</b> 4,569 Classes</span><span><b style="color:var(--old)">2025</b> 5,718 Classes</span></p>
- <label for="guess">Your guess</label><input id="guess" type="text" inputmode="numeric" autocomplete="off" maxlength="9" aria-describedby="gerr">
- <p id="gerr" role="alert"></p>
- <button>Show the answer</button>
-</form></dialog>
 <script>
 {
 const $=i=>document.getElementById(i),f=n=>Math.round(n).toLocaleString('en-US'),pc=(a,b)=>b?(100*a/b).toFixed(1)+'%':'N/A';
@@ -228,11 +210,11 @@ cols.forEach((c,i)=>c.onclick=()=>{stop();month(i+1)});
 
 // totals
 const T=[['All classes',[5684,1437],[5262,456],'70% of the growth from 2025 came from record shoots. The year before, the total grew by 1,149.',[4277,292]],['Live classes',[5684,0],[5262,0],'Live classes grew 23.0% in 2025 and 8.0% in 2026.',[4277,0]],['Record shoots',[0,1437],[0,456],'Record shoots grew 1.6 times in 2025 and 3.2 times in 2026.',[0,292]]];
-let tv=0,guess=0,later=[];
-// step 1 shows 2024, step 2 adds 2025, step 3 adds 2026. The answer is not drawn before step 3.
+let tv=0,later=[];
+// step 1 shows 2024, step 2 adds 2025, step 3 adds 2026.
 function total(step){const [,a,b,note,c]=T[tv],sum=v=>v[0]+v[1],mx=step>2?sum(a):sum(b);
- const d=guess-7121;$('th').textContent=step>2?'1,403 more classes than 2025':'Total classes, year by year';
- $('tnote').textContent=step>2?(tv===0&&guess?(d?`Your guess was ${f(guess)}, ${f(Math.abs(d))} too ${d>0?'high':'low'}. `:'Your guess was exactly right! '):'')+note:'';
+ $('th').textContent=step>2?'1,403 more classes than 2025':'Total classes, year by year';
+ $('tnote').textContent=step>2?note:'';
  $('tt').classList.toggle('wait',step<3);
  const old=[...$('big').querySelectorAll('[data-w]')].map(i=>i.style.width);
  $('big').innerHTML=[['2024',c,'var(--older)'],['2025',b,'var(--old)'],['2026',a,'#fff']].map(([y,v,col],i)=>{
@@ -241,14 +223,7 @@ function total(step){const [,a,b,note,c]=T[tv],sum=v=>v[0]+v[1],mx=step>2?sum(a)
  const now=[...$('big').querySelectorAll('[data-w]')];now.forEach((i,k)=>i.style.width=step>1&&old[k]||'0');$('big').offsetWidth;now.forEach(i=>i.style.width=i.dataset.w+'%')}
 function hush(){later.forEach(clearTimeout);later=[]}
 function reveal(){hush();tv=0;[...$('tt').children].forEach((x,i)=>x.setAttribute('aria-pressed',i===0));total(1);
- later=[setTimeout(()=>total(2),600)];later.push(setTimeout(()=>guess?total(3):begin(),guess?1500:1800))}
-function begin(){if($('ask').open)return;hush();total(2);$('ask').showModal();$('guess').focus()}
-$('ask').addEventListener('cancel',e=>e.preventDefault());
-$('ask').addEventListener('close',()=>{if(!guess)$('ask').showModal()});
-$('gf').onsubmit=e=>{e.preventDefault();
- const t=$('guess').value.replace(/[০-৯]/g,c=>c.charCodeAt(0)-2534).replace(/[,\s]/g,'');
- if(!/^\d{1,6}$/.test(t)||!+t){$('gerr').textContent='Type a whole number, for example 1200.';$('guess').focus();return}
- $('gerr').textContent='';guess=+t;$('ask').close();deck.style.overflowY='';total(3);document.documentElement.requestFullscreen?.()?.catch?.(()=>{});auto=true;arm()};
+ later=[setTimeout(()=>total(2),800),setTimeout(()=>total(3),2000)]}
 function widths(el,grow){const set=()=>el.querySelectorAll('[data-w]').forEach(i=>i.style.width=i.dataset.w+'%');if(grow&&!still){el.querySelectorAll('[data-w]').forEach(i=>i.style.width='0');el.offsetWidth;set()}else set()}
 function toggle(el,names,cur,cb){el.innerHTML=names.map((n,i)=>`<button aria-pressed="${i===cur}">${n}</button>`).join('');[...el.children].forEach((b,i)=>b.onclick=()=>{[...el.children].forEach(x=>x.setAttribute('aria-pressed',x===b));cb(i)})}
 toggle($('tt'),T.map(t=>t[0]),0,i=>{hush();tv=i;total(3)});total(1);
@@ -270,13 +245,12 @@ function explorer(el,grow){const ks=el.dataset.k.split(',').map(Number),cmp=el.c
 const ex=[...document.querySelectorAll('.ex')];ex.forEach(e=>explorer(e));
 
 // moving between slides
-// the show runs by itself after the guess (Space pauses it): each slide stays for its hold time, then the next one rises. Any click or key restarts the hold.
-let auto=false,show=0;const HOLD={start:5000,replay:6500,compare:5000};
+// the show runs by itself from the first slide (Space pauses it): each slide stays for its hold time, then the next one rises. Any click or key restarts the hold.
+let auto=true,show=0;const HOLD={start:7000,replay:6500,compare:5000};
 function arm(){clearTimeout(show);if(auto&&cur===sl.length-1)auto=false;
- if(auto)show=setTimeout(()=>{if(!$('ask').open)go(cur+1);arm()},HOLD[sl[cur].id]||4000)}
+ if(auto)show=setTimeout(()=>{go(cur+1);arm()},HOLD[sl[cur].id]||4000)}
 const deck=$('deck'),sl=[...deck.children];let cur=-1;
-deck.style.overflowY='hidden'; // unlocked by the guess
-function go(i,quick){if(i>0&&!guess){begin();return}i=Math.max(0,Math.min(sl.length-1,i));deck.scrollTo({top:i*deck.clientHeight,behavior:quick||still?'auto':'smooth'})}
+function go(i,quick){i=Math.max(0,Math.min(sl.length-1,i));deck.scrollTo({top:i*deck.clientHeight,behavior:quick||still?'auto':'smooth'})}
 function enter(i){if(i===cur)return;cur=i;const app=deck.parentElement;if(!i)app.dataset.at='first';else if(i===sl.length-1)app.dataset.at='last';else delete app.dataset.at;
  const s=sl[i];try{history.replaceState(null,'','#'+s.id)}catch(e){}
  if(s.id!=='replay'&&timer){stop();month(12)}
@@ -287,14 +261,12 @@ function enter(i){if(i===cur)return;cur=i;const app=deck.parentElement;if(!i)app
  const e=s.querySelector('.ex');if(e)explorer(e,true)}
 let wait=0;deck.addEventListener('scroll',()=>{clearTimeout(wait);wait=setTimeout(()=>enter(Math.round(deck.scrollTop/deck.clientHeight)),90)},{passive:true});
 const at=()=>Math.round(deck.scrollTop/deck.clientHeight);
-const fwd=()=>{if(!at()&&!guess)begin();else go(at()+1)};
 addEventListener('pointerdown',()=>{if(auto)arm()});addEventListener('keydown',()=>{if(auto)arm()});
-addEventListener('keydown',e=>{if(e.key===' '&&guess&&!e.target.closest?.('button,input')){e.preventDefault();auto=!auto;arm();return}if($('ask').open||e.target.matches?.('input')||e.ctrlKey||e.metaKey||e.altKey)return;const d={ArrowRight:1,ArrowDown:1,PageDown:1,ArrowLeft:-1,ArrowUp:-1,PageUp:-1}[e.key];if(d){const c=sl[at()],y=/Down|Up/.test(e.key);if(y&&(d>0?c.scrollTop+c.clientHeight<c.scrollHeight-2:c.scrollTop>2))return;e.preventDefault();if(d>0)fwd();else go(at()-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(sl.length-1)});
+addEventListener('keydown',e=>{if(e.key===' '&&!e.target.closest?.('button,input')){e.preventDefault();auto=!auto;arm();return}if(e.target.matches?.('input')||e.ctrlKey||e.metaKey||e.altKey)return;const d={ArrowRight:1,ArrowDown:1,PageDown:1,ArrowLeft:-1,ArrowUp:-1,PageUp:-1}[e.key];if(d){const c=sl[at()],y=/Down|Up/.test(e.key);if(y&&(d>0?c.scrollTop+c.clientHeight<c.scrollHeight-2:c.scrollTop>2))return;e.preventDefault();go(at()+d)}else if(e.key==='Home')go(0);else if(e.key==='End')go(sl.length-1)});
 let w=deck.clientHeight;const ro=new ResizeObserver(()=>{if(deck.clientHeight!==w){w=deck.clientHeight;go(Math.max(0,cur),true)}});ro.observe(deck);
-const from=()=>!guess?0:Math.max(0,sl.findIndex(s=>'#'+s.id===location.hash));
+const from=()=>Math.max(0,sl.findIndex(s=>'#'+s.id===location.hash));
 addEventListener('hashchange',()=>go(from()));
-go(from(),true);enter(from());
-addEventListener('load',()=>{if(!guess)go(0,true)});
-deck.addEventListener('wheel',e=>{const c=sl[0];if(!guess&&e.deltaY>0&&c.scrollTop+c.clientHeight>=c.scrollHeight-2)begin()},{passive:true});
+go(0,true);enter(0); // a reload always replays the show from the start
+addEventListener('load',()=>go(0,true));
 }
 </script></body></html>
