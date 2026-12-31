@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Class OPS year end 2026</title>
-<meta name="claude:search" content="An interactive year end presentation for Class OPS, comparing 2026 with 2025 and 2024. Eight dark slides rise one after another like a show; replay the year month by month, and click a segment to see its classes by month. Also known as a year in review, annual report deck or interactive slideshow.">
+<meta name="claude:search" content="An interactive year end presentation for Class OPS, comparing 2026 with 2025 and 2024. Seven dark slides rise one after another like a show; replay the year month by month, and click a segment to see its classes by month. Also known as a year in review, annual report deck or interactive slideshow.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&family=Abril+Fatface&family=Allura&family=Montserrat:wght@500;700&display=swap">
 <style>
@@ -20,48 +20,40 @@ h1,h2{font-family:var(--font);font-weight:800;line-height:1.12;margin:0;text-wra
 h2{font-size:clamp(30px,3.8vw,50px)}
 p{margin:0;max-width:66ch}
 b,.n{font-variant-numeric:tabular-nums}
-.app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;position:relative;isolation:isolate;overflow:clip}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);position:relative;isolation:isolate;overflow:clip}
 /* sunrise: full on the first and last slide, a low glow behind the data */
 .app::before,.app::after{content:"";position:absolute;z-index:-1;pointer-events:none;transition:opacity .8s,transform .8s}
 .app::before{inset:0;opacity:.32;background:
  var(--core,linear-gradient(transparent,transparent)),radial-gradient(85% 72% at 50% 76%,#f04a00 0,#d93000 32%,#a80a00 56%,#420004 78%,transparent)}
 .app::after{left:50%;top:74%;width:240vw;height:120vw;margin-left:-120vw;border-radius:50%;opacity:1;transform:translateY(15vh);
  background:radial-gradient(60% 40% at 50% 0,#4a0a00 0,#140202 34%,#000 62%);box-shadow:0 -1px 3px #ff9a4d,0 -6px 30px rgba(255,90,10,.5)}
-.app:has(#dots button:first-child[aria-current],#dots button:last-child[aria-current])::before,
-.app:has(#dots button:first-child[aria-current],#dots button:last-child[aria-current])::after{opacity:1;transform:none}
-.app:has(#dots button:first-child[aria-current],#dots button:last-child[aria-current])::before{--core:radial-gradient(38% 26% at 50% 74%,#fff1c9 0,rgba(255,196,92,.9) 26%,rgba(255,122,20,.55) 60%,transparent)}
-.app:has(#dots button:first-child[aria-current],#dots button:last-child[aria-current])::after{box-shadow:0 -2px 5px #fff0cf,0 -8px 34px #ffa53d,0 -20px 90px rgba(255,105,10,.65)}
+.app[data-at]::before,
+.app[data-at]::after{opacity:1;transform:none}
+.app[data-at]::before{--core:radial-gradient(38% 26% at 50% 74%,#fff1c9 0,rgba(255,196,92,.9) 26%,rgba(255,122,20,.55) 60%,transparent)}
+.app[data-at]::after{box-shadow:0 -2px 5px #fff0cf,0 -8px 34px #ffa53d,0 -20px 90px rgba(255,105,10,.65)}
 header{display:flex;justify-content:space-between;align-items:center;padding:14px max(4vw,16px)}
 header img{height:38px;width:auto;display:block}
 .deck{display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
 .deck::-webkit-scrollbar{display:none}
 section{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;display:flex;padding:12px max(4vw,16px) 24px}
 .in{margin:auto;width:100%;max-width:1240px;display:grid;gap:clamp(16px,2.4vw,28px)}
-.in:not(.cover,.rec,.end)>div:first-child{text-align:center}
+.in:not(.cover,.end)>div:first-child{text-align:center}
 .lead{color:var(--soft);font-size:18px;margin-top:8px}
-.in:not(.rec)>div:first-child .lead{margin-inline:auto}
-nav{display:flex;align-items:center;gap:12px;padding:12px max(4vw,16px)}
-#dots{flex:1;display:flex;gap:4px;justify-content:center}
-#dots button{flex:0 1 44px;padding:0;border:0;background:none;box-shadow:none;display:grid;place-items:center}
-#dots i{display:block;width:8px;height:8px;border-radius:999px;background:rgba(255,255,255,.45);transition:width .3s,background .3s}
-#dots button:hover i{background:#fff}
-#dots [aria-current] i{width:32px;background:#fff}
+.in>div:first-child .lead{margin-inline:auto}
 /* dark glass card */
-.big,.months,.pair,.panel{background:var(--card);border:1px solid rgba(255,255,255,.1);border-radius:32px;box-shadow:inset 0 0 40px rgba(255,255,255,.07);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-#begin,dialog button{background:#fff;border-color:#fff;color:#111;font-weight:700;box-shadow:none}
-#begin:hover,dialog button:hover{background:#ececec}
+.big,.months,.panel{background:var(--card);border:1px solid rgba(255,255,255,.1);border-radius:32px;box-shadow:inset 0 0 40px rgba(255,255,255,.07);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+dialog button{background:#fff;border-color:#fff;color:#111;font-weight:700;box-shadow:none}
+dialog button:hover{background:#ececec}
 /* cover */
 .cover{justify-items:center;text-align:center;max-width:980px}
 .cover h1{font-size:clamp(42px,6.6vw,88px);line-height:1.05}
 .cover .lead{color:#fff;font-weight:600;font-size:clamp(17px,1.6vw,21px)}
 .tag{display:inline-block;background:rgba(10,5,5,.7);border:1px solid rgba(255,255,255,.22);border-radius:999px;box-shadow:var(--rim);font:700 clamp(18px,1.9vw,24px)/1 var(--font);padding:12px 22px 9px;margin-bottom:16px;color:var(--old)}
-#begin{font-size:19px;padding:0 40px;min-height:54px}
 .cover{max-width:1080px;width:100%;gap:clamp(12px,1.8vh,20px)}.cover>*{width:100%}
 .cover h1{font-size:clamp(36px,min(5.4vw,8vh),72px)}.cover .tag{font-size:18px;padding:9px 18px 6px;margin-bottom:8px}.cover .lead{margin-top:4px}
 .cover h2{font-size:clamp(23px,min(2.6vw,4vh),34px)}.cover #tnote{font-size:16px;font-weight:500;max-width:none;text-wrap:balance}
 .cover .big{text-align:left;gap:12px;padding:clamp(14px,2vh,24px) clamp(16px,2.4vw,32px)}.cover .track{height:clamp(30px,5.2vh,52px)}
-.act{display:grid;place-items:center}.act>*{grid-area:1/1}.cover #begin{margin:0}
-#auto{min-width:112px}
+.act{display:grid;place-items:center}.act>*{grid-area:1/1}
 /* replay */
 .kpis{display:flex;flex-wrap:wrap;gap:10px 64px;justify-content:center;text-align:center}
 .kpis b{display:block;font:800 clamp(34px,4.6vw,60px)/1.05 var(--font)}
@@ -102,16 +94,18 @@ dialog input{width:100%;background:rgba(0,0,0,.6);border:1px solid #9a9a9a;borde
 dialog button{font-size:19px;min-height:54px}
 #gerr{min-height:1.5em;color:#ffd58a}
 dialog[open]{animation:pop .3s ease-out}@keyframes pop{from{transform:scale(.92);opacity:0}}
-/* record */
-.rec{grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);align-items:center}
-.rec img{width:100%;max-height:68vh;object-fit:cover;border-radius:32px;border:1px solid rgba(255,255,255,.15);display:block}
-.pair{display:grid;margin-top:22px;padding:clamp(18px,2.2vw,28px)}
-.pair h3{margin:0 0 8px;font-size:19px;font-weight:700}
-.pair .v{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;height:clamp(200px,40vh,360px)}
+/* record shoots, beside the months */
+.yr{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:clamp(12px,1.6vw,22px)}
+.yr .months,.rs{height:clamp(230px,46vh,430px)}
+.rs{display:grid;grid-template-rows:auto minmax(0,1.25fr) minmax(0,1fr);gap:10px;background:var(--card);border:1px solid rgba(255,255,255,.1);border-radius:32px;box-shadow:inset 0 0 40px rgba(255,255,255,.07);padding:clamp(12px,1.5vw,20px)}
+.rs h3{margin:0;font:700 clamp(17px,1.5vw,21px)/1.2 var(--font);text-align:center}
+.rs img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;border-radius:18px;display:block}
+.pair,.pair>div{height:100%}
+.pair .v{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;height:100%}
 .pair .v div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
-.pair .v i{display:block;border-radius:16px 16px 4px 4px;transition:height .9s cubic-bezier(.2,.7,.2,1)}
-.pair .v b{font:800 clamp(28px,3.6vw,48px)/1.2 var(--font)}
-.pair .v span{padding-top:6px;font-weight:700}
+.pair .v i{display:block;border-radius:9px 9px 3px 3px;transition:height .7s cubic-bezier(.2,.7,.2,1)}
+.pair .v b{font:800 clamp(18px,1.7vw,25px)/1.15 var(--font)}
+.pair .v span{font-size:14px;line-height:1.2;padding-top:4px;font-weight:700}
 /* explorer */
 .ex{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(16px,2.4vw,32px);align-items:start}
 .list{display:grid;gap:10px}
@@ -135,22 +129,22 @@ dialog[open]{animation:pop .3s ease-out}@keyframes pop{from{transform:scale(.92)
 .end p{color:#fff;background:rgba(10,5,5,.8);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:12px 24px}
 .go .mini i{animation:up .45s both;animation-delay:calc(var(--k)*30ms)}
 .go @keyframes up{from{transform:scaleY(0)}}
-@media(max-width:820px){header img{height:28px}.rec,.ex{grid-template-columns:minmax(0,1fr)}.rec img{max-height:260px}.months em{font-size:13px}#full{display:none}
- .big,.months,.pair,.panel,.rec img{border-radius:24px}nav{gap:6px}#dots{gap:0}#auto{min-width:0}}
-@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) auto}.track,.cap{grid-column:1/-1}.track{grid-row:2}.months em{font-size:0}.months small{font-size:12px}.ends{font-size:14px}.cmp .list button{grid-template-columns:minmax(0,1fr);padding:8px 14px}.kpis{gap:10px 28px}#dots [aria-current] i{width:18px}nav button{padding:0 14px}.toggle button{padding:0 13px}}
-@media(min-width:821px) and (max-height:760px){header{padding-block:8px}header img{height:32px}nav{padding-block:6px}section{padding-block:4px 10px}.in,.in:has(.ex){gap:10px}h2{font-size:32px}.lead{font-size:16px;margin-top:2px}
- .cover{gap:8px}.cover h1{font-size:40px}.cover .tag{font-size:15px;margin-bottom:4px;padding:6px 14px 4px}.cover h2{font-size:24px}.cover .lead{font-size:15px;margin-top:0}.cover .big{gap:8px;padding:12px 24px}.cover .track{height:30px}.cover .row .n{font-size:32px}.cover .row>b{font-size:28px}.cover #begin{min-height:46px} .big{gap:10px;padding:16px 24px}.track{height:38px}.cap{margin-top:-6px;font-size:15px}
+@media(max-width:820px){header img{height:28px}.yr,.ex{grid-template-columns:minmax(0,1fr)}.yr .months{height:30vh}.rs{height:auto;grid-template-rows:auto 150px 110px}.months em{font-size:13px}
+ .big,.months,.panel,.rs{border-radius:24px}}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) auto}.track,.cap{grid-column:1/-1}.track{grid-row:2}.months em{font-size:0}.months small{font-size:12px}.ends{font-size:14px}.cmp .list button{grid-template-columns:minmax(0,1fr);padding:8px 14px}.kpis{gap:10px 28px}.toggle button{padding:0 13px}}
+@media(min-width:821px) and (max-height:760px){header{padding-block:8px}header img{height:32px}section{padding-block:4px 10px}.in,.in:has(.ex){gap:10px}h2{font-size:32px}.lead{font-size:16px;margin-top:2px}
+ .cover{gap:8px}.cover h1{font-size:40px}.cover .tag{font-size:15px;margin-bottom:4px;padding:6px 14px 4px}.cover h2{font-size:24px}.cover .lead{font-size:15px;margin-top:0}.cover .big{gap:8px;padding:12px 24px}.cover .track{height:30px}.cover .row .n{font-size:32px}.cover .row>b{font-size:28px} .big{gap:10px;padding:16px 24px}.track{height:38px}.cap{margin-top:-6px;font-size:15px}
  .kpis b{font-size:36px}.months{height:clamp(170px,32vh,250px);padding:10px 16px}
  .list{gap:6px}.list button{padding:6px 16px;gap:2px;border-radius:18px}.two{gap:2px}.two span{font-size:14px;line-height:1.05}.two i{height:10px}
  .panel{padding:16px 20px;gap:8px}.tot{margin-top:2px}.tot b{font-size:42px}.mini{height:clamp(130px,25vh,190px)}
  .cmp .list{gap:2px}.cmp .list button{padding:0 14px;min-height:36px;font-size:14px;border-radius:12px}.cmp .two{gap:0}.cmp .two span{font-size:11px;line-height:1}.cmp .two i{height:6px}
- .pair{margin-top:12px}.pair .v{height:36vh}}
+ .yr .months,.rs{height:clamp(220px,47vh,330px)}}
 /* last slide: New Year card */
 #new-year{--u:min(1vh,1.55vw);--cream:#ffefd6}
-.app:has(#dots button:last-child[aria-current])::before{opacity:1;background:
+.app[data-at=last]::before{opacity:1;background:
  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 200' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop stop-color='%2367001a'/%3E%3Cstop offset='1' stop-color='%232c000b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M0 200V170C400 160 650 20 1000 10V200z'/%3E%3Cpath fill='url(%23g)' d='M0 45C330 50 560 160 1000 178V200H0z'/%3E%3C/svg%3E") bottom/100% 20% no-repeat,
  linear-gradient(#060405 0,#0a0406 40%,#22000a 76%,#3d0010)}
-.app:has(#dots button:last-child[aria-current])::after{opacity:0}
+.app[data-at=last]::after{opacity:0}
 .end{gap:0;color:var(--cream)}
 .end h2{color:var(--cream);font:700 calc(var(--u)*10)/1 Montserrat,var(--font);letter-spacing:-.02em}
 .end h2 em{display:block;font:400 calc(var(--u)*16)/.86 Allura,cursive;letter-spacing:0;transform:rotate(-5deg)}
@@ -163,7 +157,7 @@ dialog[open]{animation:pop .3s ease-out}@keyframes pop{from{transform:scale(.92)
 .fw .c{stroke:#ffe3b0}.fw path{stroke-dasharray:1}
 .fw.a{width:min(40vh,40vw);left:calc(min(40vh,40vw)*-.22);top:72px}
 .fw.b{width:min(30vh,30vw);right:calc(min(30vh,30vw)*-.2);top:84px}
-.app:has(#dots button:last-child[aria-current]) .fw{opacity:1}.app:has(#dots button:last-child[aria-current]) .fw path{animation:burst 1.3s .3s cubic-bezier(.1,.7,.3,1) both}.app:has(#dots button:last-child[aria-current]) .fw.b path{animation-delay:.9s}
+.app[data-at=last] .fw{opacity:1}.app[data-at=last] .fw path{animation:burst 1.3s .3s cubic-bezier(.1,.7,.3,1) both}.app[data-at=last] .fw.b path{animation-delay:.9s}
 @keyframes burst{from{stroke-dashoffset:1;opacity:0}}
 @media(prefers-reduced-motion:reduce){*,.app::before,.app::after{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -175,20 +169,15 @@ dialog[open]{animation:pop .3s ease-out}@keyframes pop{from{transform:scale(.92)
  <div><span class="tag">Class OPS</span><h1>Year End Insights 2026</h1><p class="lead">Our classes in 2026, next to 2025 and 2024.</p></div>
  <div class="sum"><h2 id="th">Total classes, year by year</h2><p class="lead" id="tnote"></p></div>
  <div class="big" id="big" aria-live="polite"></div>
- <div class="act"><button id="begin">Start</button><div class="toggle" id="tt" role="group" aria-label="What to count"></div></div>
+ <div class="act"><div class="toggle" id="tt" role="group" aria-label="What to count"></div></div>
 </div></section>
 
 <section id="replay" aria-label="The year, month by month"><div class="in">
  <div><h2>The year, month by month</h2></div>
  <div class="kpis"><div><b id="kt">7,121</b><span>classes by the end of <span id="km">December</span></span></div><div><b id="kr">1,437</b><span>of them record shoots</span></div></div>
- <div class="months" id="months"></div>
+ <div class="yr"><div class="months" id="months"></div>
+ <aside class="rs"><h3>Record shoots tripled in 2026</h3><div class="pair" id="pair"></div><img src="studio-2026.jpg" alt="Two people talking across a table in the recording studio, with cameras and lights around them"></aside></div>
  <div class="ends"><p><b>First class: Thursday, January 1</b></p><p><b>Last class: Thursday, December 31</b></p></div>
-</div></section>
-
-<section id="record" aria-label="Record shoots"><div class="in rec">
- <div><h2>Record shoots tripled in 2026</h2>
- <div class="pair" id="pair"></div></div>
- <img src="studio-2026.jpg" alt="Two people talking across a table in the recording studio, with cameras and lights around them">
 </div></section>
 
 <section id="junior" aria-label="Junior segment"><div class="in"><div><h2>Junior: OB Paid grew to 1,830 classes</h2><p class="lead">Click a segment to see its 2026 classes by month.</p></div><div class="ex" data-k="0,1,10"></div><p style="color:var(--soft);font-size:15px">Last year’s report gave no OB figure for 2024. The 1,518 is the 2024 total of 4,569 minus every other segment, so paid and promotional can’t be shown separately.</p></div></section>
@@ -200,7 +189,6 @@ dialog[open]{animation:pop .3s ease-out}@keyframes pop{from{transform:scale(.92)
 
 <section id="new-year" aria-label="Happy New Year"><div class="in end"><h2><em>Happy</em> New Year<span>2027</span></h2><p class="wish">Here’s to new dreams, bigger achievements and a brighter future together.</p><p class="best">Best Wishes!</p><img src="logo-b.png" alt="10 Minute School"></div></section>
 </main>
-<nav aria-label="Slide controls"><button id="prev">Back</button><div id="dots"></div><button id="auto">Play show</button><button id="full">Full screen</button><button id="next">Next</button></nav>
 <svg class="fw a" viewBox="0 0 200 200" aria-hidden="true"><path pathLength="1" d="M113 99Q147 91 165 110" class="c"/><path pathLength="1" d="M113 104Q146 107 164 132"/><path pathLength="1" d="M113 108Q147 121 165 152"/><path pathLength="1" d="M109 115Q133 148 146 189" class="c"/><path pathLength="1" d="M104 113Q113 141 118 180"/><path pathLength="1" d="M100 114Q100 144 99 184"/><path pathLength="1" d="M97 113Q88 139 84 177" class="c"/><path pathLength="1" d="M90 116Q64 150 49 192"/><path pathLength="1" d="M85 110Q46 127 24 161"/><path pathLength="1" d="M87 103Q52 105 34 130" class="c"/><path pathLength="1" d="M83 101Q40 95 17 116"/><path pathLength="1" d="M83 94Q39 70 15 81"/><path pathLength="1" d="M90 92Q64 63 51 71" class="c"/><path pathLength="1" d="M90 86Q65 43 52 43"/><path pathLength="1" d="M96 87Q85 46 79 48"/><path pathLength="1" d="M100 87Q100 46 100 48" class="c"/><path pathLength="1" d="M107 83Q126 32 136 29"/><path pathLength="1" d="M109 88Q131 51 143 55"/><path pathLength="1" d="M114 92Q150 63 170 71" class="c"/><path pathLength="1" d="M118 96Q164 78 188 92"/></svg><svg class="fw b" viewBox="0 0 200 200" aria-hidden="true"><path pathLength="1" d="M115 100Q154 93 175 112" class="c"/><path pathLength="1" d="M118 105Q163 111 188 138"/><path pathLength="1" d="M113 109Q147 125 165 158"/><path pathLength="1" d="M106 112Q120 135 128 171" class="c"/><path pathLength="1" d="M103 116Q110 152 114 195"/><path pathLength="1" d="M99 115Q96 147 94 188"/><path pathLength="1" d="M92 113Q70 140 59 178" class="c"/><path pathLength="1" d="M89 108Q61 122 47 154"/><path pathLength="1" d="M88 105Q56 112 39 139"/><path pathLength="1" d="M81 100Q33 93 7 113" class="c"/><path pathLength="1" d="M84 94Q41 70 18 81"/><path pathLength="1" d="M86 89Q51 54 32 58"/><path pathLength="1" d="M92 88Q71 50 59 54" class="c"/><path pathLength="1" d="M98 83Q91 31 88 27"/><path pathLength="1" d="M102 87Q107 47 110 49"/><path pathLength="1" d="M106 88Q123 49 132 52" class="c"/><path pathLength="1" d="M113 88Q148 49 166 53"/><path pathLength="1" d="M117 93Q161 67 185 76"/></svg>
 </div>
 <dialog id="ask" aria-labelledby="askh"><form id="gf" novalidate>
@@ -238,7 +226,7 @@ const run={};
 function count(el,to){cancelAnimationFrame(run[el.id]);const from=+el.textContent.replace(/,/g,'')||0;if(still){el.textContent=f(to);return}const t0=performance.now();(function step(t){const k=Math.min(1,Math.max(0,(t-t0)/420));el.textContent=f(from+(to-from)*k);if(k<1)run[el.id]=requestAnimationFrame(step)})(t0)}
 function month(n){const s=[0,0];M.slice(0,n).forEach(m=>{s[0]+=m[0]+m[1];s[1]+=m[1]});count($('kt'),s[0]);count($('kr'),s[1]);$('km').textContent=N[n-1];cols.forEach((c,i)=>c.classList.toggle('off',i>=n))}
 function stop(){clearInterval(timer);timer=0}
-function play(){stop();let n=1;month(1);timer=setInterval(()=>{month(++n);if(n>=12)stop()},650)}
+function play(){stop();let n=1;month(1);timer=setInterval(()=>{month(++n);if(n>=12)stop()},300)}
 cols.forEach((c,i)=>c.onclick=()=>{stop();month(i+1)});
 
 // totals
@@ -248,7 +236,7 @@ let tv=0,guess=0,later=[];
 function total(step){const [,a,b,note,c]=T[tv],sum=v=>v[0]+v[1],mx=step>2?sum(a):sum(b);
  const d=guess-7121;$('th').textContent=step>2?'1,403 more classes than 2025':'Total classes, year by year';
  $('tnote').textContent=step>2?(tv===0&&guess?(d?`Your guess was ${f(guess)}, ${f(Math.abs(d))} too ${d>0?'high':'low'}. `:'Your guess was exactly right! '):'')+note:'';
- $('tt').classList.toggle('wait',step<3);$('begin').hidden=!!guess;
+ $('tt').classList.toggle('wait',step<3);
  const old=[...$('big').querySelectorAll('[data-w]')].map(i=>i.style.width);
  $('big').innerHTML=[['2024',c,'var(--older)'],['2025',b,'var(--old)'],['2026',a,'#fff']].map(([y,v,col],i)=>{
   if(i===2&&step<3)return `<div class="row${step<2?' wait':''}"><b>2026</b><div class="track"></div><span class="n q">?</span><span class="cap">&nbsp;</span></div>`;
@@ -256,20 +244,20 @@ function total(step){const [,a,b,note,c]=T[tv],sum=v=>v[0]+v[1],mx=step>2?sum(a)
  const now=[...$('big').querySelectorAll('[data-w]')];now.forEach((i,k)=>i.style.width=step>1&&old[k]||'0');$('big').offsetWidth;now.forEach(i=>i.style.width=i.dataset.w+'%')}
 function hush(){later.forEach(clearTimeout);later=[]}
 function reveal(){hush();tv=0;[...$('tt').children].forEach((x,i)=>x.setAttribute('aria-pressed',i===0));total(1);
- later=[setTimeout(()=>total(2),900)];if(guess)later.push(setTimeout(()=>total(3),2600))}
+ later=[setTimeout(()=>total(2),600)];later.push(setTimeout(()=>guess?total(3):begin(),guess?1500:1800))}
 function begin(){if($('ask').open)return;hush();total(2);$('ask').showModal();$('guess').focus()}
 $('ask').addEventListener('cancel',e=>e.preventDefault());
 $('ask').addEventListener('close',()=>{if(!guess)$('ask').showModal()});
 $('gf').onsubmit=e=>{e.preventDefault();
  const t=$('guess').value.replace(/[০-৯]/g,c=>c.charCodeAt(0)-2534).replace(/[,\s]/g,'');
  if(!/^\d{1,6}$/.test(t)||!+t){$('gerr').textContent='Type a whole number, for example 1200.';$('guess').focus();return}
- $('gerr').textContent='';guess=+t;$('ask').close();deck.style.overflowY='';total(3);auto=true;arm()};
+ $('gerr').textContent='';guess=+t;$('ask').close();deck.style.overflowY='';total(3);document.documentElement.requestFullscreen?.()?.catch?.(()=>{});auto=true;arm()};
 function widths(el,grow){const set=()=>el.querySelectorAll('[data-w]').forEach(i=>i.style.width=i.dataset.w+'%');if(grow&&!still){el.querySelectorAll('[data-w]').forEach(i=>i.style.width='0');el.offsetWidth;set()}else set()}
 function toggle(el,names,cur,cb){el.innerHTML=names.map((n,i)=>`<button aria-pressed="${i===cur}">${n}</button>`).join('');[...el.children].forEach((b,i)=>b.onclick=()=>{[...el.children].forEach(x=>x.setAttribute('aria-pressed',x===b));cb(i)})}
 toggle($('tt'),T.map(t=>t[0]),0,i=>{hush();tv=i;total(3)});total(1);
 
 // record shoots
-$('pair').innerHTML=[['Record shoots',[292,456,1437],f]].map(([h,vs,g])=>`<div><h3>${h}</h3><div class="v">${[[2024,vs[0],'var(--older)'],[2025,vs[1],'var(--old)'],[2026,vs[2],'var(--red)']].map(([y,v,c])=>`<div><b>${g(v)}</b><i data-h="${72*v/Math.max(...vs)}" style="height:${72*v/Math.max(...vs)}%;background:${c}"></i><span>${y}</span></div>`).join('')}</div></div>`).join('');
+$('pair').innerHTML=[['Record shoots',[292,456,1437],f]].map(([h,vs,g])=>`<div><div class="v">${[[2024,vs[0],'var(--older)'],[2025,vs[1],'var(--old)'],[2026,vs[2],'var(--red)']].map(([y,v,c])=>`<div><b>${g(v)}</b><i data-h="${58*v/Math.max(...vs)}" style="height:${58*v/Math.max(...vs)}%;background:${c}"></i><span>${y}</span></div>`).join('')}</div></div>`).join('');
 
 // segments
 const Y=[['2026','var(--red)'],['2025','var(--old)'],['2024','var(--older)']];
@@ -285,30 +273,26 @@ function explorer(el,grow){const ks=el.dataset.k.split(',').map(Number),cmp=el.c
 const ex=[...document.querySelectorAll('.ex')];ex.forEach(e=>explorer(e));
 
 // moving between slides
-// the show: after Start each slide stays for its hold time, then the next one rises. Any click or key restarts the hold.
-let auto=false,show=0;const HOLD={start:9000,replay:12500,compare:12000};
-function arm(){clearTimeout(show);if(auto&&cur===sl.length-1)auto=false;$('auto').textContent=auto?'Pause':'Play show';
- if(auto)show=setTimeout(()=>{if(!$('ask').open)go(cur+1);arm()},HOLD[sl[cur].id]||8500)}
+// the show runs by itself after the guess (Space pauses it): each slide stays for its hold time, then the next one rises. Any click or key restarts the hold.
+let auto=false,show=0;const HOLD={start:5000,replay:6500,compare:5000};
+function arm(){clearTimeout(show);if(auto&&cur===sl.length-1)auto=false;
+ if(auto)show=setTimeout(()=>{if(!$('ask').open)go(cur+1);arm()},HOLD[sl[cur].id]||4000)}
 const deck=$('deck'),sl=[...deck.children];let cur=-1;
-$('dots').innerHTML=sl.map(s=>`<button aria-label="${s.getAttribute('aria-label')}" title="${s.getAttribute('aria-label')}"><i></i></button>`).join('');
-const dots=[...$('dots').children];
 deck.style.overflowY='hidden'; // unlocked by the guess
 function go(i,quick){if(i>0&&!guess){begin();return}i=Math.max(0,Math.min(sl.length-1,i));deck.scrollTo({top:i*deck.clientHeight,behavior:quick||still?'auto':'smooth'})}
-function enter(i){if(i===cur)return;cur=i;dots.forEach((d,k)=>k===i?d.setAttribute('aria-current','true'):d.removeAttribute('aria-current'));$('prev').disabled=!i;$('next').disabled=i===sl.length-1;
+function enter(i){if(i===cur)return;cur=i;const app=deck.parentElement;if(!i)app.dataset.at='first';else if(i===sl.length-1)app.dataset.at='last';else delete app.dataset.at;
  const s=sl[i];try{history.replaceState(null,'','#'+s.id)}catch(e){}
  if(s.id!=='replay'&&timer){stop();month(12)}
  hush();if(s.id==='start')reveal();arm();
  if(still)return;
  if(s.id==='replay')play();
- if(s.id==='record'){const b=s.querySelectorAll('[data-h]');b.forEach(x=>x.style.height='0');s.offsetWidth;b.forEach(x=>x.style.height=x.dataset.h+'%')}
+ if(s.id==='replay'){const b=s.querySelectorAll('[data-h]');b.forEach(x=>x.style.height='0');s.offsetWidth;b.forEach(x=>x.style.height=x.dataset.h+'%')}
  const e=s.querySelector('.ex');if(e)explorer(e,true)}
 let wait=0;deck.addEventListener('scroll',()=>{clearTimeout(wait);wait=setTimeout(()=>enter(Math.round(deck.scrollTop/deck.clientHeight)),90)},{passive:true});
 const at=()=>Math.round(deck.scrollTop/deck.clientHeight);
 const fwd=()=>{if(!at()&&!guess)begin();else go(at()+1)};
-$('next').onclick=fwd;$('prev').onclick=()=>go(at()-1);$('begin').onclick=begin;$('auto').onclick=()=>{if(auto){auto=false;arm()}else if(!guess){go(0);begin()}else{auto=true;if(cur===sl.length-1)go(0);else arm()}};
-addEventListener('pointerdown',()=>{if(auto)arm()});addEventListener('keydown',()=>{if(auto)arm()});dots.forEach((d,i)=>d.onclick=()=>go(i));
-addEventListener('keydown',e=>{if($('ask').open||e.target.matches?.('input')||e.ctrlKey||e.metaKey||e.altKey)return;const d={ArrowRight:1,ArrowDown:1,PageDown:1,ArrowLeft:-1,ArrowUp:-1,PageUp:-1}[e.key];if(d){const c=sl[at()],y=/Down|Up/.test(e.key);if(y&&(d>0?c.scrollTop+c.clientHeight<c.scrollHeight-2:c.scrollTop>2))return;e.preventDefault();if(d>0)fwd();else go(at()-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(sl.length-1)});
-$('full').onclick=()=>{const r=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();r?.catch?.(()=>{})};
+addEventListener('pointerdown',()=>{if(auto)arm()});addEventListener('keydown',()=>{if(auto)arm()});
+addEventListener('keydown',e=>{if(e.key===' '&&guess&&!e.target.closest?.('button,input')){e.preventDefault();auto=!auto;arm();return}if($('ask').open||e.target.matches?.('input')||e.ctrlKey||e.metaKey||e.altKey)return;const d={ArrowRight:1,ArrowDown:1,PageDown:1,ArrowLeft:-1,ArrowUp:-1,PageUp:-1}[e.key];if(d){const c=sl[at()],y=/Down|Up/.test(e.key);if(y&&(d>0?c.scrollTop+c.clientHeight<c.scrollHeight-2:c.scrollTop>2))return;e.preventDefault();if(d>0)fwd();else go(at()-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(sl.length-1)});
 let w=deck.clientHeight;const ro=new ResizeObserver(()=>{if(deck.clientHeight!==w){w=deck.clientHeight;go(Math.max(0,cur),true)}});ro.observe(deck);
 const from=()=>!guess?0:Math.max(0,sl.findIndex(s=>'#'+s.id===location.hash));
 addEventListener('hashchange',()=>go(from()));
