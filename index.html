@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Class OPS year end 2026</title>
+<meta name="claude:search" content="An interactive year end presentation for Class OPS, comparing 2026 with 2025 and 2024. Move sideways through nine dark slides, replay the year month by month, and click a segment to see its classes by month. Also known as a year in review, annual report deck or interactive slideshow.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Saira:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#262626;--lift:#313131;--line:#4a4a4a;--ink:#fff;--soft:#c9c9c9;--red:#ed1c24;--redt:#ff6b6f;--old:#ffe066;--older:#8ec5ff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Saira,system-ui,sans-serif;overflow:hidden;color-scheme:dark}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:1px solid var(--line);background:var(--lift);border-radius:6px;padding:0 16px}
+button:hover{border-color:#8a8a8a}
+:focus-visible{outline:3px solid var(--old);outline-offset:2px}
+h1,h2{font-family:Poppins,system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,46px)}
+p{margin:0;max-width:66ch}
+b,.n{font-variant-numeric:tabular-nums}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px max(4vw,16px)}
+header img{height:38px;width:auto;display:block}
+.deck{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;
+ background:linear-gradient(118deg,transparent 0 58%,#2f2f2f 58.1% 78%,transparent 78.1%)}
+.deck::-webkit-scrollbar{display:none}
+section{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;display:flex;padding:12px max(4vw,16px) 24px}
+.in{margin:auto;width:100%;max-width:1240px;display:grid;gap:clamp(18px,2.6vw,34px)}
+.lead{color:var(--soft);font-size:17px;margin-top:10px}
+nav{display:flex;align-items:center;gap:12px;padding:10px max(4vw,16px);border-top:1px solid var(--line)}
+#dots{flex:1;display:flex;gap:4px;justify-content:center}
+#dots button{flex:0 1 44px;padding:0;border:0;background:none;display:grid;place-items:center}
+#dots i{display:block;width:80%;height:5px;border-radius:3px;background:#666}
+#dots [aria-current] i{background:var(--red)}
+/* cover */
+.cover{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}
+.cover h1{font-size:clamp(38px,6vw,76px)}
+.tag{display:inline-block;background:var(--red);font:700 clamp(20px,2.6vw,32px)/1 Poppins,sans-serif;padding:12px 18px;margin-bottom:20px}
+.cover button{background:var(--red);border-color:var(--red);font-weight:600;font-size:18px;padding:0 24px;min-height:52px;margin-top:26px}
+.year{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;align-items:end;height:min(46vh,400px)}
+.year i{display:block;background:var(--red);transform-origin:bottom}
+.year i:nth-child(even){background:#fff}
+/* replay */
+.kpis{display:flex;flex-wrap:wrap;gap:10px 44px}
+.kpis b{display:block;font:700 clamp(30px,4.2vw,54px)/1.05 Poppins,sans-serif}
+.kpis span{color:var(--soft)}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(3px,.9vw,12px);height:clamp(170px,34vh,320px)}
+.months>button{display:flex;flex-direction:column;justify-content:flex-end;height:100%;padding:0;border:0;background:none;border-radius:0;gap:2px;text-align:center;font-size:14px}
+.months i{display:block;transition:height .45s ease-out}
+.months .r{background:var(--red);border-radius:4px 4px 0 0}.months .l{background:#e9e9e9}
+.months .off i{height:0!important}.months .off em{visibility:hidden}
+.months em{font-style:normal;font-weight:600}
+.months small{font-size:13px;color:var(--soft);padding-top:4px}
+.bar{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.bar input{flex:1 1 200px;accent-color:var(--red);height:44px}
+#play{background:var(--red);border-color:var(--red);font-weight:600;min-width:128px}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--soft)}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:7px;vertical-align:-1px}
+.ends{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ends p:last-child{text-align:right}.ends span{color:var(--soft);display:block}
+/* bars */
+.big{display:grid;gap:18px}
+.row{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:16px;align-items:center}
+.row>b{font:700 30px/1 Poppins,sans-serif}
+.track{display:flex;gap:2px;height:clamp(40px,8vh,76px)}
+.track i{font-style:normal;display:flex;align-items:center;padding-left:12px;overflow:hidden;white-space:nowrap;font-weight:600;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.row .n{font:700 clamp(26px,3.6vw,46px)/1 Poppins,sans-serif}
+.cap{grid-column:2/-1;margin-top:-8px;color:var(--soft)}.cap i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:7px;vertical-align:-1px}.split{display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;align-items:center}
+.toggle{display:flex;flex-wrap:wrap;gap:8px}
+.toggle [aria-pressed=true]{background:#fff;color:#1c1c1c;border-color:#fff;font-weight:600}
+.row.wait{visibility:hidden}.row .q{color:var(--soft)}#tnote{min-height:1.5em}#tt.wait{visibility:hidden}
+/* guess */
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--lift);color:var(--ink);padding:clamp(22px,4vw,44px);width:min(620px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(0,0,0,.72)}
+dialog form{display:grid;gap:12px}dialog h2{font-size:clamp(24px,3.2vw,36px);line-height:1.2;margin-bottom:10px}dialog h2 span{display:block;color:var(--old)}
+dialog input{width:100%;background:var(--bg);border:1px solid #8a8a8a;border-radius:6px;padding:8px 16px;font:700 clamp(30px,5vw,46px)/1.2 Poppins,sans-serif}
+dialog button{background:var(--red);border-color:var(--red);font-weight:600;font-size:18px;min-height:52px}
+#gerr{min-height:1.5em;color:var(--old)}
+dialog[open]{animation:pop .3s ease-out}@keyframes pop{from{transform:scale(.92);opacity:0}}
+/* record */
+.rec{grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);align-items:center}
+.rec img{width:100%;max-height:66vh;object-fit:cover;border-radius:6px;display:block}
+.pair{display:grid;margin-top:26px}
+.pair h3{margin:0 0 8px;font-size:17px;font-weight:600}
+.pair .v{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;height:clamp(200px,42vh,380px)}
+.pair .v div{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.pair .v i{display:block;border-radius:4px 4px 0 0;transition:height .9s cubic-bezier(.2,.7,.2,1)}
+.pair .v b{font:700 clamp(26px,3.4vw,44px)/1.2 Poppins,sans-serif}
+/* explorer */
+.ex{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:start}
+.list{display:grid;gap:8px}
+.list button{display:grid;gap:6px;text-align:left;padding:12px 14px;width:100%}
+.list [aria-pressed=true]{border-color:#fff;background:#3b3b3b}
+.in:has(.ex){gap:18px}.list b{font-weight:600}.list .key{padding-bottom:4px}
+.cmp .list{gap:2px}.cmp .list button{grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr);gap:14px;align-items:center;padding:0 12px;font-size:15px}
+.two{display:grid;gap:5px}.two span{display:grid;grid-template-columns:minmax(0,1fr) 58px;gap:8px;align-items:center;font-size:15px;line-height:1.1}
+.two i{display:block;height:14px;border-radius:0 3px 3px 0;transition:width .7s ease-out;min-width:1px}
+.panel{background:var(--lift);border-radius:8px;padding:clamp(16px,2vw,24px);display:grid;gap:16px}
+.cmp .two{gap:1px}.cmp .two span{font-size:13px;line-height:1.05}.cmp .two i{height:8px}
+.panel h3{margin:0;font:700 21px/1.2 Poppins,sans-serif}
+.tot{font-size:17px;margin-top:8px}.tot b{font:700 clamp(38px,4.4vw,58px)/1.1 Poppins,sans-serif}
+.mini{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;height:clamp(150px,27vh,240px)}
+.mini div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.mini i{display:block;background:var(--red);border-radius:3px 3px 0 0;transform-origin:bottom}.mini em{font-style:normal;font-size:13px;font-weight:600}.mini small{font-size:13px;color:var(--soft)}
+/* end */
+.end{text-align:center;justify-items:center}
+.end h2{color:var(--redt);font-size:clamp(34px,6vw,72px)}.end h2 span{display:block;color:var(--red);font-size:clamp(96px,20vw,230px);line-height:.95}
+.end p{color:var(--soft)}
+.go .mini i{animation:up .45s both;animation-delay:calc(var(--k)*30ms)}
+.go .year i{animation:up .7s both;animation-delay:calc(var(--k)*60ms)}
+@keyframes up{from{transform:scaleY(0)}}
+@media(max-width:820px){header img{height:28px}.cover,.rec,.ex{grid-template-columns:minmax(0,1fr)}.year{height:26vh}.rec img{max-height:260px}.months em{font-size:13px}#full{display:none}
+ nav{gap:6px}#dots{gap:0}}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) auto}.track,.cap{grid-column:1/-1}.track{grid-row:2}.months em{font-size:0}.months small{font-size:13px}.ends{font-size:14px}.track i{font-size:13px;padding-left:6px}.cmp .list button{grid-template-columns:minmax(0,1fr)}#dots i{width:60%}nav button{padding:0 11px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="app">
+<header><img src="logo-a.png" alt="Content Operations"><img src="logo-b.png" alt="10 Minute School"></header>
+<main class="deck" id="deck" tabindex="0" aria-label="Slides">
+
+<section id="start" aria-label="Start"><div class="in cover">
+ <div><span class="tag">Class OPS</span><h1>Year End Insights 2026</h1><p class="lead">Our classes in 2026, next to 2025 and 2024.</p><button id="begin">Start</button></div>
+ <div class="year" id="year" role="img" aria-label="Twelve bars, one for each month of 2026, sized by the number of classes"></div>
+</div></section>
+
+<section id="total" aria-label="Total classes"><div class="in">
+ <div><h2 id="th">Total classes, year by year</h2><p class="lead" id="tnote"></p></div>
+ <div class="big" id="big" aria-live="polite"></div>
+ <div class="toggle" id="tt" role="group" aria-label="What to count"></div>
+</div></section>
+
+<section id="replay" aria-label="The year, month by month"><div class="in">
+ <div><h2>The year, month by month</h2></div>
+ <div class="kpis"><div><b id="kt">7,121</b><span>classes by the end of <span id="km">December</span></span></div><div><b id="kr">1,437</b><span>of them record shoots</span></div></div>
+ <div class="months" id="months"></div>
+ <div class="bar"><button id="play">Play the year</button><input type="range" id="month" min="1" max="12" value="12" aria-label="Month"><div class="key"><span><i style="background:var(--red)"></i>Record shoot</span><span><i style="background:#e9e9e9"></i>Live class</span></div></div>
+ <div class="ends"><p><b>First class: Thursday, January 1</b></p><p><b>Last class: Thursday, December 31</b></p></div>
+</div></section>
+
+<section id="record" aria-label="Record shoots"><div class="in rec">
+ <div><h2>Record shoots tripled in 2026</h2>
+ <div class="pair" id="pair"></div></div>
+ <img src="studio-2026.jpg" alt="Two people talking across a table in the recording studio, with cameras and lights around them">
+</div></section>
+
+<section id="junior" aria-label="Junior segment"><div class="in"><div><h2>Junior: OB Paid grew to 1,830 classes</h2><p class="lead">Click a segment to see its 2026 classes by month.</p></div><div class="ex" data-k="0,1,10"></div><p style="color:var(--soft);font-size:15px">Last year’s report gave no OB figure for 2024. The 1,518 is the 2024 total of 4,569 minus every other segment, so paid and promotional can’t be shown separately.</p></div></section>
+<section id="senior" aria-label="Senior segment"><div class="in"><div><h2>Senior: HSC Paid and SSC SMP grew the most</h2><p class="lead">Click a segment to see its 2026 classes by month.</p></div><div class="ex" data-k="4,2,3,5"></div></div></section>
+<section id="admission" aria-label="Admission"><div class="in"><div><h2>Admission: fewer classes than in 2025</h2><p class="lead">Click a segment to see its 2026 classes by month.</p></div><div class="ex" data-k="6,7"></div></div></section>
+
+<section id="compare" aria-label="Three-year comparison"><div class="in"><div><h2>Three years side by side</h2><p class="lead">Total classes in each segment. Click one to see its 2026 classes by month.</p>
+ </div><div class="ex cmp" data-k="0,1,2,3,4,5,6,7,8,9"></div></div></section>
+
+<section id="new-year" aria-label="Happy New Year"><div class="in end"><h2>Happy New Year<span>2027</span></h2><p>Class counts from the Class OPS yearly report, synced December 31, 2026, 3:25 PM. 2024 figures come from last year’s report.</p></div></section>
+</main>
+<nav aria-label="Slide controls"><button id="prev">Back</button><div id="dots"></div><button id="full">Full screen</button><button id="next">Next</button></nav>
+</div>
+<dialog id="ask" aria-labelledby="askh"><form id="gf" novalidate>
+ <h2 id="askh"><span>Guess what?</span>How many classes were conducted in 2026?</h2>
+ <label for="guess">Your guess</label><input id="guess" type="text" inputmode="numeric" autocomplete="off" maxlength="9" aria-describedby="gerr">
+ <p id="gerr" role="alert"></p>
+ <button>Show the answer</button>
+</form></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),f=n=>Math.round(n).toLocaleString('en-US'),pc=(a,b)=>b?(100*a/b).toFixed(1)+'%':'N/A';
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// name, classes in 2026, 2025 and 2024 (null: not in last year's report), then 2026 classes by month
+const S=[
+["OB Paid class [6-10]",1830,1730,null,[165,175,175,209,175,203,143,158,170,156,91,10]],
+["OB Promotional class",484,482,null,[21,59,67,105,59,10,7,10,32,36,22,56]],
+["SSC SMP [26-27]",484,192,136,[59,55,46,8,0,0,0,89,71,48,40,68]],
+["HSC SMP [26-27]",363,363,237,[57,57,50,78,57,0,0,0,0,0,0,64]],
+["HSC Paid class [26 BEI 2.0, 27, 28]",1651,1314,1345,[146,98,85,119,81,98,116,103,114,225,264,202]],
+["Senior Segment promotional class",542,513,537,[41,73,71,52,26,25,59,60,61,21,26,27]],
+["Admission paid class [25, 26]",296,372,225,[16,0,0,0,0,0,0,10,90,68,96,16]],
+["Admission promotional class",1,37,33,[0,0,0,0,0,0,0,1,0,0,0,0]],
+["English promotional class",33,250,178,[0,0,0,0,0,0,9,14,10,0,0,0]],
+["Record shoot",1437,456,292,[58,94,53,163,211,170,148,128,97,52,68,195]],
+["OB total, paid and promotional",2314,2212,1518,[186,234,242,314,234,213,150,168,202,192,113,66]]];
+const M=[[505,58],[517,94],[494,53],[571,163],[398,211],[336,170],[334,148],[445,128],[548,97],[554,52],[539,68],[443,195]];
+const N=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const top=Math.max(...M.map(m=>m[0]+m[1]));
+
+$('year').innerHTML=M.map((m,i)=>`<i style="--k:${i};height:${100*(m[0]+m[1])/top}%"></i>`).join('');
+
+// replay
+$('months').innerHTML=M.map((m,i)=>`<button aria-label="${N[i]}: ${m[0]} live classes, ${m[1]} record shoots"><em>${m[0]+m[1]}</em><i class="r" style="height:${78*m[1]/top}%"></i><i class="l" style="height:${78*m[0]/top}%"></i><small>${N[i].slice(0,3)}</small></button>`).join('');
+const cols=[...$('months').children];let timer=0;
+const run={};
+function count(el,to){cancelAnimationFrame(run[el.id]);const from=+el.textContent.replace(/,/g,'')||0;if(still){el.textContent=f(to);return}const t0=performance.now();(function step(t){const k=Math.min(1,Math.max(0,(t-t0)/420));el.textContent=f(from+(to-from)*k);if(k<1)run[el.id]=requestAnimationFrame(step)})(t0)}
+function month(n){const s=[0,0];M.slice(0,n).forEach(m=>{s[0]+=m[0]+m[1];s[1]+=m[1]});count($('kt'),s[0]);count($('kr'),s[1]);$('km').textContent=N[n-1];$('month').value=n;$('month').setAttribute('aria-valuetext',N[n-1]);cols.forEach((c,i)=>c.classList.toggle('off',i>=n))}
+function stop(){clearInterval(timer);timer=0;$('play').textContent='Play the year'}
+function play(){stop();let n=1;month(1);$('play').textContent='Pause';timer=setInterval(()=>{month(++n);if(n>=12)stop()},650)}
+$('play').onclick=()=>{if(timer)stop();else play()};
+$('month').oninput=e=>{stop();month(+e.target.value)};
+cols.forEach((c,i)=>c.onclick=()=>{stop();month(i+1)});
+
+// totals
+const T=[['All classes',[5684,1437],[5262,456],'70% of the growth from 2025 came from record shoots. The year before, the total grew by 1,149.',[4277,292]],['Live classes',[5684,0],[5262,0],'Live classes grew 23.0% in 2025 and 8.0% in 2026.',[4277,0]],['Record shoots',[0,1437],[0,456],'Record shoots grew 1.6 times in 2025 and 3.2 times in 2026.',[0,292]]];
+let tv=0,guess=0,later=[];
+// step 1 shows 2024, step 2 adds 2025, step 3 adds 2026. The answer is not drawn before step 3.
+function total(step){const [,a,b,note,c]=T[tv],sum=v=>v[0]+v[1],mx=step>2?sum(a):sum(b);
+ const d=guess-7121;$('th').textContent=step>2?'1,403 more classes than 2025':'Total classes, year by year';
+ $('tnote').textContent=step>2?(tv===0&&guess?(d?`Your guess was ${f(guess)}, ${f(Math.abs(d))} too ${d>0?'high':'low'}. `:'Your guess was exactly right! '):'')+note:'';
+ $('tt').classList.toggle('wait',step<3);
+ const old=[...$('big').querySelectorAll('[data-w]')].map(i=>i.style.width);
+ $('big').innerHTML=[['2024',c,'var(--older)'],['2025',b,'var(--old)'],['2026',a,'#fff']].map(([y,v,col],i)=>{
+  if(i===2&&step<3)return `<div class="row${step<2?' wait':''}"><b>2026</b><div class="track"></div><span class="n q">?</span><span class="cap">&nbsp;</span></div>`;
+  return `<div class="row${i>=step?' wait':''}"><b style="color:${col}">${y}</b><div class="track">${v[0]?`<i data-w="${i<step?100*v[0]/mx:0}" style="background:#e9e9e9;color:#1c1c1c"></i>`:''}${v[1]?`<i data-w="${i<step?100*v[1]/mx:0}" style="background:var(--red)"></i>`:''}</div><span class="n">${f(sum(v))}</span>${v[0]&&v[1]?`<span class="cap"><i style="background:#e9e9e9"></i>${f(v[0])} live classes <i style="background:var(--red);margin-left:14px"></i>${f(v[1])} record shoots</span>`:''}</div>`}).join('');
+ const now=[...$('big').querySelectorAll('[data-w]')];now.forEach((i,k)=>i.style.width=step>1&&old[k]||'0');$('big').offsetWidth;now.forEach(i=>i.style.width=i.dataset.w+'%')}
+function hush(){later.forEach(clearTimeout);later=[]}
+function reveal(){hush();tv=0;[...$('tt').children].forEach((x,i)=>x.setAttribute('aria-pressed',i===0));total(1);
+ later=[setTimeout(()=>total(2),1700),setTimeout(()=>{if(guess)total(3);else{$('ask').showModal();$('guess').focus()}},3900)]}
+$('ask').addEventListener('cancel',e=>e.preventDefault());
+$('ask').addEventListener('close',()=>{if(!guess)$('ask').showModal()});
+$('gf').onsubmit=e=>{e.preventDefault();
+ const t=$('guess').value.replace(/[০-৯]/g,c=>c.charCodeAt(0)-2534).replace(/[,\s]/g,'');
+ if(!/^\d{1,6}$/.test(t)||!+t){$('gerr').textContent='Type a whole number, for example 1200.';$('guess').focus();return}
+ $('gerr').textContent='';guess=+t;$('ask').close();total(3)};
+function widths(el,grow){const set=()=>el.querySelectorAll('[data-w]').forEach(i=>i.style.width=i.dataset.w+'%');if(grow&&!still){el.querySelectorAll('[data-w]').forEach(i=>i.style.width='0');el.offsetWidth;set()}else set()}
+function toggle(el,names,cur,cb){el.innerHTML=names.map((n,i)=>`<button aria-pressed="${i===cur}">${n}</button>`).join('');[...el.children].forEach((b,i)=>b.onclick=()=>{[...el.children].forEach(x=>x.setAttribute('aria-pressed',x===b));cb(i)})}
+toggle($('tt'),T.map(t=>t[0]),0,i=>{hush();tv=i;total(3)});total(1);
+
+// record shoots
+$('pair').innerHTML=[['Record shoots',[292,456,1437],f]].map(([h,vs,g])=>`<div><h3>${h}</h3><div class="v">${[[2024,vs[0],'var(--older)'],[2025,vs[1],'var(--old)'],[2026,vs[2],'var(--red)']].map(([y,v,c])=>`<div><b>${g(v)}</b><i data-h="${72*v/Math.max(...vs)}" style="height:${72*v/Math.max(...vs)}%;background:${c}"></i><span>${y}</span></div>`).join('')}</div></div>`).join('');
+
+// segments
+const Y=[['2026','var(--red)'],['2025','var(--old)'],['2024','var(--older)']];
+function panel(k){const [name,n,o,,q]=S[k],mx=Math.max(...q),d=n-o,unit=k===9?'record shoots':n===1?'class':'classes';
+ return `<div><h3>${name}</h3><p class="tot"><b>${f(n)}</b> ${unit} in 2026</p><p>${d?`${f(Math.abs(d))} ${d>0?'more':'fewer'} than in 2025 (${d>0?'+':'−'}${(100*Math.abs(d)/o).toFixed(1)}%)`:'The same number as in 2025'}</p></div><div class="mini" role="img" aria-label="Classes by month: ${q.map((v,i)=>N[i]+' '+v).join(', ')}">${q.map((v,i)=>`<div><em>${v||''}</em><i style="--k:${i};height:${76*v/mx}%"></i><small>${N[i].slice(0,3)}</small></div>`).join('')}</div>`}
+const picks=new Map();
+function explorer(el,grow){const ks=el.dataset.k.split(',').map(Number),cmp=el.classList.contains('cmp');if(!picks.has(el))picks.set(el,cmp?9:ks[0]);
+ const mx=Math.max(...ks.flatMap(k=>S[k].slice(1,4)));
+ const rows=ks.map(k=>`<button data-i="${k}" aria-pressed="${k===picks.get(el)}"><b>${S[k][0]}</b><span class="two">${Y.map(([y,c],i)=>{const v=S[k][i+1];return `<span title="${y}" style="color:${i?c:'#fff'}"><i data-w="${v===null?0:100*v/mx}" style="background:${c}${v===null?';visibility:hidden':''}"></i>${v===null?'No data':f(v)}</span>`}).join('')}</span></button>`).join('');
+ el.innerHTML=`<div class="list"><div class="key">${Y.map(([y,c])=>`<span><i style="background:${c}"></i>${y}</span>`).join('')}</div>${rows}</div><div class="panel go" aria-live="polite">${panel(picks.get(el))}</div>`;
+ widths(el,grow);
+ el.querySelectorAll('.list button').forEach(btn=>btn.onclick=()=>{const k=+btn.dataset.i;picks.set(el,k);el.querySelectorAll('.list button').forEach(x=>x.setAttribute('aria-pressed',x===btn));const p=el.querySelector('.panel');p.innerHTML=panel(k);if(innerWidth<=820)p.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'})})}
+const ex=[...document.querySelectorAll('.ex')];ex.forEach(e=>explorer(e));
+
+// moving between slides
+const deck=$('deck'),sl=[...deck.children];let cur=-1;
+$('dots').innerHTML=sl.map(s=>`<button aria-label="${s.getAttribute('aria-label')}" title="${s.getAttribute('aria-label')}"><i></i></button>`).join('');
+const dots=[...$('dots').children];
+function go(i,quick){i=Math.max(0,Math.min(sl.length-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:quick||still?'auto':'smooth'})}
+function enter(i){if(i===cur)return;cur=i;dots.forEach((d,k)=>k===i?d.setAttribute('aria-current','true'):d.removeAttribute('aria-current'));$('prev').disabled=!i;$('next').disabled=i===sl.length-1;
+ const s=sl[i];try{history.replaceState(null,'','#'+s.id)}catch(e){}
+ if(s.id!=='replay'&&timer){stop();month(12)}
+ hush();if(s.id==='total')reveal();
+ if(still)return;
+ if(s.id==='start'){s.classList.remove('go');s.offsetWidth;s.classList.add('go')}
+ if(s.id==='replay')play();
+ if(s.id==='record'){const b=s.querySelectorAll('[data-h]');b.forEach(x=>x.style.height='0');s.offsetWidth;b.forEach(x=>x.style.height=x.dataset.h+'%')}
+ const e=s.querySelector('.ex');if(e)explorer(e,true)}
+let wait=0;deck.addEventListener('scroll',()=>{clearTimeout(wait);wait=setTimeout(()=>enter(Math.round(deck.scrollLeft/deck.clientWidth)),90)},{passive:true});
+const at=()=>Math.round(deck.scrollLeft/deck.clientWidth);
+$('next').onclick=()=>go(at()+1);$('prev').onclick=()=>go(at()-1);$('begin').onclick=()=>go(1);dots.forEach((d,i)=>d.onclick=()=>go(i));
+addEventListener('keydown',e=>{if($('ask').open||e.target.matches?.('input')||e.ctrlKey||e.metaKey||e.altKey)return;const d={ArrowRight:1,PageDown:1,ArrowLeft:-1,PageUp:-1}[e.key];if(d){e.preventDefault();go(at()+d)}else if(e.key==='Home')go(0);else if(e.key==='End')go(sl.length-1)});
+$('full').onclick=()=>{const r=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();r?.catch?.(()=>{})};
+let w=deck.clientWidth;const ro=new ResizeObserver(()=>{if(deck.clientWidth!==w){w=deck.clientWidth;go(Math.max(0,cur),true)}});ro.observe(deck);
+const from=()=>Math.max(0,sl.findIndex(s=>'#'+s.id===location.hash));
+addEventListener('hashchange',()=>go(from()));
+go(from(),true);enter(from());
+}
+</script></body></html>
