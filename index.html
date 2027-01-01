@@ -146,9 +146,23 @@ section{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y
 .fw.b{width:min(30vh,30vw);right:calc(min(30vh,30vw)*-.2);top:84px}
 .app[data-at=last] .fw{opacity:1}.app[data-at=last] .fw path{animation:burst 1.3s .3s cubic-bezier(.1,.7,.3,1) both}.app[data-at=last] .fw.b path{animation-delay:.9s}
 @keyframes burst{from{stroke-dashoffset:1;opacity:0}}
+/* opening: one card flips from the first date to the last, then lifts away and is removed */
+#intro{position:fixed;inset:0;z-index:10;display:grid;place-items:center;perspective:1800px;overflow:hidden;background:radial-gradient(70% 60% at 50% 108%,#d93000 0,#7d0b00 42%,#2c0302 72%,transparent),#050202;transition:transform .8s cubic-bezier(.7,0,.2,1)}
+#intro .flip{display:grid;width:min(88vw,900px,calc((100vh - 210px)*1.71));transform-style:preserve-3d;transform:translateY(40px) scale(.9);opacity:0;transition:transform 1s cubic-bezier(.5,0,.2,1),opacity .5s}
+#intro.show .flip{transform:none;opacity:1}#intro.back .flip{transform:rotateY(180deg)}#intro.out{transform:translateY(-100%)}
+#intro figure{grid-area:1/1;margin:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;text-align:center}
+#intro figure+figure{transform:rotateY(180deg)}
+#intro img{display:block;width:100%;aspect-ratio:1.71;object-fit:cover;border-radius:clamp(18px,2.4vw,32px);border:1px solid rgba(255,255,255,.22);box-shadow:0 24px 80px rgba(0,0,0,.7)}
+#intro figcaption{display:grid;justify-items:center;gap:8px;padding-top:18px}
+#intro figcaption b{font:800 clamp(32px,min(5.4vw,8vh),66px)/1.05 var(--font)}
+#intro figcaption span{font:700 clamp(17px,min(2vw,3.4vh),25px)/1 var(--font);color:var(--old);background:rgba(10,5,5,.75);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:10px 22px 7px}
 @media(prefers-reduced-motion:reduce){*,.app::before,.app::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<div class="app">
+<div id="intro"><div class="flip">
+ <figure><img src="intro-first.jpg" alt="Teacher in front of the HSC 27 Online Batch higher math class screen"><figcaption><b>January 1, 2026</b><span>HSC 27 OB</span></figcaption></figure>
+ <figure><img src="intro-last.jpg" alt="Teacher beside the HSC English 1st Paper class screen, Unit 2, Art and Craft"><figcaption><b>December 31, 2026</b><span>HSC 27 SMP</span></figcaption></figure>
+</div></div>
+<div class="app" data-at="first">
 <header><img src="logo-a.png" alt="Content Operations"><img src="logo-b.png" alt="10 Minute School"></header>
 <main class="deck" id="deck" tabindex="0" aria-label="Slides">
 
@@ -245,13 +259,14 @@ function explorer(el,grow){const ks=el.dataset.k.split(',').map(Number),cmp=el.c
 const ex=[...document.querySelectorAll('.ex')];ex.forEach(e=>explorer(e));
 
 // moving between slides
+let intro=$('intro');
 // the show runs by itself from the first slide (Space pauses it): each slide stays for its hold time, then the next one rises. Any click or key restarts the hold.
 let auto=true,show=0;const HOLD={start:7000,replay:6500,compare:5000};
-function arm(){clearTimeout(show);if(auto&&cur===sl.length-1)auto=false;
+function arm(){clearTimeout(show);if(cur<0)return;if(auto&&cur===sl.length-1)auto=false;
  if(auto)show=setTimeout(()=>{go(cur+1);arm()},HOLD[sl[cur].id]||4000)}
 const deck=$('deck'),sl=[...deck.children];let cur=-1;
 function go(i,quick){i=Math.max(0,Math.min(sl.length-1,i));deck.scrollTo({top:i*deck.clientHeight,behavior:quick||still?'auto':'smooth'})}
-function enter(i){if(i===cur)return;cur=i;const app=deck.parentElement;if(!i)app.dataset.at='first';else if(i===sl.length-1)app.dataset.at='last';else delete app.dataset.at;
+function enter(i){if(i===cur||intro)return;cur=i;const app=deck.parentElement;if(!i)app.dataset.at='first';else if(i===sl.length-1)app.dataset.at='last';else delete app.dataset.at;
  const s=sl[i];try{history.replaceState(null,'','#'+s.id)}catch(e){}
  if(s.id!=='replay'&&timer){stop();month(12)}
  hush();if(s.id==='start')reveal();arm();
@@ -266,7 +281,14 @@ addEventListener('keydown',e=>{if(e.key===' '&&!e.target.closest?.('button,input
 let w=deck.clientHeight;const ro=new ResizeObserver(()=>{if(deck.clientHeight!==w){w=deck.clientHeight;go(Math.max(0,cur),true)}});ro.observe(deck);
 const from=()=>Math.max(0,sl.findIndex(s=>'#'+s.id===location.hash));
 addEventListener('hashchange',()=>go(from()));
-go(0,true);enter(0); // a reload always replays the show from the start
+go(0,true); // a reload always replays from the start
+// opening card: first date, flip, last date, then it lifts away and the show begins. A click or key skips it.
+const steps=[];
+function openShow(){if(!intro)return;const el=intro;intro=null;steps.forEach(clearTimeout);el.classList.add('out');setTimeout(()=>el.remove(),900);go(0,true);enter(0)}
+Promise.race([Promise.all([...intro.querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,3000))]).then(()=>{if(!intro)return;const c=intro.classList;
+ c.add('show');steps.push(setTimeout(()=>c.add('back'),2400),setTimeout(openShow,5600))});
+intro.addEventListener('pointerdown',openShow);
+addEventListener('keydown',e=>{if(intro&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey){e.preventDefault();e.stopImmediatePropagation();openShow()}},true);
 addEventListener('load',()=>go(0,true));
 }
 </script></body></html>
